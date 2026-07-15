@@ -70,6 +70,12 @@ class App extends Component {
     this._saveNotesToLocalStorage()
   }
 
+  handleDeleteNote = (id) => {
+    const notes = this.state.notes.filter(note => note.id !== id);
+    this.setState({ notes });
+    this._saveNotesToLocalStorage();
+  }
+
   _saveNoteToStateAndLocalStorage = (newValue, key) => {
     // Find note being edited by id
     const notes = this.state.notes;
@@ -104,6 +110,7 @@ class App extends Component {
         title={note.title}
         body={note.body}
         clicked={this.handleEditClickedNote}
+        deleted={this.handleDeleteNote}
       />
     )
 

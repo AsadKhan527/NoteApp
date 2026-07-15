@@ -9,6 +9,12 @@ function Note(props) {
     >
       <h4 className={styles.MiniTitle}>{props.id}. {props.title  || "Enter title here"} ...</h4>
       <p className={styles.MiniBody}>{props.body || "Enter body here"} ...</p>
+      <button
+        className="btn btn-sm btn-light"
+        onClick={e => { e.stopPropagation(); props.deleted(props.id); }}
+      >
+        Delete
+      </button>
     </div>
   );
 }
